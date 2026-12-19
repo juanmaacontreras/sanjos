@@ -108,7 +108,7 @@ export default function Live({ snap, votes }: { snap: Snapshot; votes: Vote[] })
               <span className="flex-1">
                 <span className="block font-semibold leading-snug">{c.name}</span>
                 <span className="mt-1 block text-xs text-muted">
-                  {nominees.length} nominados ·{' '}
+                  {nominees.length} {nominees.length === 1 ? 'nominado' : 'nominados'} ·{' '}
                   {isOpen ? (
                     <span className="font-semibold text-gold">ABIERTA</span>
                   ) : r ? (
@@ -138,7 +138,7 @@ export default function Live({ snap, votes }: { snap: Snapshot; votes: Vote[] })
                   {r && (
                     <>
                       <div className="flex items-baseline justify-between">
-                        <p className="font-display text-4xl text-cream">
+                        <p className="text-4xl font-semibold tabular-nums text-cream">
                           {t.total} <span className="text-base text-muted">{t.total === 1 ? 'voto' : 'votos'}</span>
                         </p>
                         <p className="text-xs text-muted">de ~{EXPECTED_VOTERS}</p>

@@ -45,7 +45,7 @@ export default function Categories({ snap }: { snap: Snapshot }) {
                   {nominees.slice(0, 8).map((p) => (
                     <Avatar key={p.id} person={p} size={26} />
                   ))}
-                  <span className="pl-4 text-xs leading-[26px] text-muted">{nominees.length} nominados</span>
+                  <span className="pl-4 text-xs leading-[26px] text-muted">{nominees.length} {nominees.length === 1 ? 'nominado' : 'nominados'}</span>
                 </span>
               </button>
               <div className="flex flex-col border-l border-line">
