@@ -77,9 +77,19 @@ check('anon sees no admins', (adm.data?.length ?? 0) === 0)
 const isAdm = await a.client.rpc('is_admin')
 check('is_admin() is false for anon', isAdm.data === false)
 
-// Public read
-const pr = await a.client.from('people').select('id').limit(1)
-check('anon can read people', !pr.error && (pr.data?.length ?? 0) > 0)
+// Visibility: only the open category and its nominees
+await service.from('rounds').delete().eq('category_id', cat.id)
+const hidden = await a.client.from('categories').select('id')
+const hiddenP = await a.client.from('people').select('id')
+const hiddenN = await a.client.from('nominations').select('person_id')
+check('with no open round anon sees no categories/people/nominations',
+  (hidden.data?.length ?? 0) === 0 && (hiddenP.data?.length ?? 0) === 0 && (hiddenN.data?.length ?? 0) === 0)
+await openRound(cat.id)
+const vis = await a.client.from('categories').select('id')
+const visP = await a.client.from('people').select('id')
+check('with a round open anon sees only that category', vis.data?.length === 1 && vis.data[0].id === cat.id)
+check('…and only its nominees', visP.data?.length === nominees.length && !visP.data.some((p) => p.id === outsider.id))
+await service.from('rounds').delete().eq('category_id', cat.id)
 
 await cleanupTestData()
 done()
