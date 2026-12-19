@@ -83,7 +83,7 @@ export default function Live({ snap, votes }: { snap: Snapshot; votes: Vote[] })
       {confirmNode}
       <h2 className="px-1 pt-2 font-display text-3xl">En vivo</h2>
       {error && <p className="rounded-xl border border-[#6b2b24] px-3 py-2 text-sm text-[#f0a596]">{error}</p>}
-      {snap.categories.length === 0 && <p className="px-1 text-muted">Todavía no hay ternas. Creá una en «Ternas».</p>}
+      {snap.categories.length === 0 && <p className="px-1 text-muted">Todavía no hay ternas.</p>}
 
       {snap.categories.map((c, i) => {
         const r = lastRoundOf.get(c.id)

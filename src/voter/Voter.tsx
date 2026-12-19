@@ -180,7 +180,6 @@ function Waiting() {
       </div>
       <Laurel className="mt-2 h-5 w-32 text-gold/60" />
       <p className="mt-6 font-display text-xl italic text-cream/90">Esperando la próxima terna…</p>
-      <p className="mt-2 text-sm text-muted">Dejá esta pantalla abierta: cambia sola.</p>
     </motion.div>
   )
 }
@@ -196,7 +195,6 @@ function Closed() {
     >
       <Laurel className="h-5 w-32 text-gold/60" />
       <h2 className="mt-5 font-display text-4xl gold-text">Votación cerrada</h2>
-      <p className="mt-3 text-muted">Los resultados, en el escenario.</p>
     </motion.div>
   )
 }
@@ -250,7 +248,7 @@ function Voting(props: {
       </div>
 
       {props.nominees.length === 0 ? (
-        <p className="mt-10 text-center text-muted">Todavía no hay nominados. Esperá un toque…</p>
+        <p className="mt-10 text-center text-muted">Todavía no hay nominados.</p>
       ) : (
         <div className="grid grid-cols-2 gap-3">
           {props.nominees.map((p, i) => {
@@ -341,7 +339,6 @@ function Voted({ title, person, onChange }: { title: string; person: Person | nu
         <button type="button" className="btn btn-ghost mt-10" onClick={onChange}>
           Cambiar voto
         </button>
-        <p className="mt-4 text-xs text-muted/80">Podés cambiarlo mientras la votación siga abierta.</p>
       </motion.div>
     </motion.div>
   )
