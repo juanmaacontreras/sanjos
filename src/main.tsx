@@ -4,6 +4,9 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { MotionConfig } from 'framer-motion'
 import './index.css'
 import Voter from './voter/Voter'
+import { installBackGuard } from './lib/back'
+
+installBackGuard()
 
 const Admin = lazy(() => import('./admin/Admin'))
 

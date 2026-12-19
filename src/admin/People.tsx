@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { friendlyError, supabase, type Person } from '../lib/supabase'
 import type { Snapshot } from '../lib/live'
 import { Avatar, Spinner } from '../components/ui'
+import { useBackClose } from '../lib/back'
 import { useConfirm } from './confirm'
 import { Cropper, uploadPhoto } from './photo'
 
@@ -60,6 +61,7 @@ export function PersonEditor({
   onClose: () => void
   onSaved?: (p: Person) => void
 }) {
+  useBackClose(onClose)
   const [fullName, setFullName] = useState(person?.full_name ?? initialName)
   const [nickname, setNickname] = useState(person?.nickname ?? '')
   const [photoPath, setPhotoPath] = useState<string | null>(person?.photo_path ?? null)

@@ -1,5 +1,6 @@
 import { useCallback, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import { useBackClose } from '../lib/back'
 
 type Req = { title: string; body?: string; ok: string; danger?: boolean; resolve: (v: boolean) => void }
 
@@ -14,6 +15,7 @@ export function useConfirm(): [(r: Omit<Req, 'resolve'>) => Promise<boolean>, Re
     req?.resolve(v)
     setReq(null)
   }
+  useBackClose(() => done(false), req !== null)
   const node = (
     <AnimatePresence>
       {req && (

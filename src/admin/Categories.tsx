@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { friendlyError, supabase, type Category, type Person } from '../lib/supabase'
 import { nomineesOf, type Snapshot } from '../lib/live'
 import { Avatar, Spinner } from '../components/ui'
+import { useBackClose } from '../lib/back'
 import { useConfirm } from './confirm'
 import { PersonEditor } from './People'
 
@@ -84,6 +85,7 @@ export default function Categories({ snap }: { snap: Snapshot }) {
 }
 
 function CategoryEditor({ snap, category, onClose }: { snap: Snapshot; category: Category | null; onClose: () => void }) {
+  useBackClose(onClose)
   const [name, setName] = useState(category?.name ?? '')
   const [description, setDescription] = useState(category?.description ?? '')
   const [current, setCurrent] = useState<Category | null>(category)

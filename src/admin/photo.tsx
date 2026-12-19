@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { PHOTO_BUCKET, supabase } from '../lib/supabase'
 import { Spinner } from '../components/ui'
+import { useBackClose } from '../lib/back'
 
 const OUT = 512
 
@@ -28,6 +29,7 @@ export async function uploadPhoto(personName: string, blob: Blob): Promise<strin
 
 /** Square cropper: drag to move, slider to zoom. Outputs a 512px WebP blob. */
 export function Cropper({ file, onCancel, onDone }: { file: File; onCancel: () => void; onDone: (b: Blob) => void }) {
+  useBackClose(onCancel)
   const [img, setImg] = useState<HTMLImageElement | null>(null)
   const [zoom, setZoom] = useState(1)
   const [off, setOff] = useState({ x: 0, y: 0 })

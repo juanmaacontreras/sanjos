@@ -3,6 +3,7 @@ import type { Session } from '@supabase/supabase-js'
 import { AnimatePresence, motion } from 'framer-motion'
 import { friendlyError, supabase } from '../lib/supabase'
 import { useSnapshot, useVotes } from '../lib/live'
+import { useBackClose } from '../lib/back'
 import { Backdrop, Spinner, Wordmark } from '../components/ui'
 import Live from './Live'
 import Categories from './Categories'
@@ -150,6 +151,7 @@ function Panel({ email }: { email: string }) {
   const snap = useSnapshot(true)
   const { votes } = useVotes(true)
   const [menu, setMenu] = useState(false)
+  useBackClose(() => setTab('live'), tab !== 'live')
 
   return (
     <>
@@ -208,6 +210,7 @@ function Panel({ email }: { email: string }) {
 }
 
 function Settings({ email, onClose }: { email: string; onClose: () => void }) {
+  useBackClose(onClose)
   const [typed, setTyped] = useState('')
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState<string | null>(null)
