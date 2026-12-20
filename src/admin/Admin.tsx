@@ -230,7 +230,7 @@ function Settings({ email, onClose }: { email: string; onClose: () => void }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      onClick={onClose}
+      onClick={(e) => e.target === e.currentTarget && onClose()}
     >
       <motion.div
         className="w-full max-w-xl rounded-t-3xl border border-line bg-ink-2 p-6 pb-[max(24px,env(safe-area-inset-bottom))]"
